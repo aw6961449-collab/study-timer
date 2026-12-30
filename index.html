@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070a12">
+<meta name="description" content="تايمر مذاكرة وستوب واتش - شغال أوفلاين">
+<title>مذاكرة · تايمر وستوب واتش</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --txt:#f3f6fb; --dim:#98a2b4; --faint:#6f7889;
+  --edge:rgba(255,255,255,.15);
+  --glass:linear-gradient(158deg,rgba(255,255,255,.105),rgba(255,255,255,.035) 48%,rgba(255,255,255,.014));
+  --ice:#cfe1ff;
+  --r:26px;
+}
+html,body{margin:0;min-height:100%}
+body{
+  background:#070a12; color:var(--txt);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Naskh Arabic",sans-serif;
+  padding:calc(12px + env(safe-area-inset-top)) 16px calc(13px + env(safe-area-inset-bottom));
+  display:flex; flex-direction:column; gap:12px;
+  min-height:100vh; overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:-24%; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(42% 32% at 82% 2%,rgba(72,104,164,.42),transparent 70%),
+    radial-gradient(46% 34% at 6% 18%,rgba(140,154,180,.22),transparent 72%),
+    radial-gradient(56% 42% at 46% 100%,rgba(34,60,110,.44),transparent 74%),
+    radial-gradient(30% 26% at 92% 78%,rgba(88,112,158,.24),transparent 72%);
+  filter:blur(14px);
+}
+
+.glass{
+  position:relative;
+  background:var(--glass);
+  border:1px solid var(--edge);
+  border-radius:var(--r);
+  -webkit-backdrop-filter:blur(20px) saturate(125%);
+  backdrop-filter:blur(20px) saturate(125%);
+  box-shadow:0 16px 38px rgba(3,7,16,.55),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.04);
+}
+
+/* ---------- الهيدر ---------- */
+header{display:flex; align-items:center; gap:11px; padding:0 4px}
+.avatar{
+  width:46px; height:46px; border-radius:50%; padding:2px; flex:0 0 auto;
+  background:linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,.08));
+  box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.5);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+}
+.avatar img{width:100%; height:100%; border-radius:50%; object-fit:cover; display:block}
+.who{display:flex; flex-direction:column; gap:2px; line-height:1.25}
+.who .brand{font-size:16.5px; font-weight:700; letter-spacing:.2px}
+.who .sub{font-size:11.5px; color:var(--faint)}
+.chip{
+  margin-inline-start:auto; font-size:12px; color:var(--dim); padding:9px 13px; border-radius:999px;
+  background:linear-gradient(158deg,rgba(255,255,255,.11),rgba(255,255,255,.035));
+  border:1px solid var(--edge); white-space:nowrap; text-align:center;
+  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2);
+}
+.chip b{display:block; color:var(--txt); font-size:16px; font-variant-numeric:tabular-nums; line-height:1.3}
+
+/* ---------- تابات ---------- */
+.tabs{display:flex; gap:6px; padding:6px; border-radius:999px}
+.tabs button{
+  flex:1; border:0; background:transparent; color:var(--dim);
+  font:inherit; font-size:15px; font-weight:600; padding:12px 8px; border-radius:999px;
+  transition:color .25s ease, background .3s ease, box-shadow .3s ease;
+}
+.tabs button[aria-selected="true"]{
+  color:#0a1020;
+  background:linear-gradient(165deg,rgba(255,255,255,.92),rgba(255,255,255,.6));
+  box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.9);
+}
+
+main{display:flex; flex-direction:column; gap:12px; flex:1}
+.side{display:flex; flex-direction:column; gap:12px; min-width:0}
+.view{display:none; flex-direction:column; gap:12px}
+.view.on{display:flex; animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0; transform:translateY(7px)}to{opacity:1; transform:none}}
+
+/* ---------- وش الساعة ---------- */
+.face{padding:18px 16px 16px; text-align:center; overflow:hidden}
+.face::after{
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:radial-gradient(120% 66% at 50% -14%,rgba(255,255,255,.17),transparent 60%);
+}
+.face .sheen{
+  position:absolute; inset:-45%; pointer-events:none; opacity:.5;
+  background:linear-gradient(112deg,transparent 38%,rgba(255,255,255,.10) 48%,rgba(255,255,255,.015) 55%,transparent 66%);
+  animation:sheen 11s ease-in-out infinite;
+}
+@keyframes sheen{0%,100%{transform:translateX(-26%)}50%{transform:translateX(26%)}}
+.face.brk{opacity:.94}
+
+.ringwrap{position:relative; width:min(62vw,34vh,242px); aspect-ratio:1; margin:0 auto; display:grid; place-items:center}
+.ring{position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg)}
+.ring .track{fill:none; stroke:rgba(255,255,255,.085); stroke-width:8}
+.ring .prog{
+  fill:none; stroke:url(#gRun); stroke-width:8; stroke-linecap:round;
+  stroke-dasharray:653.45; stroke-dashoffset:653.45;
+  transition:stroke-dashoffset .3s linear, stroke .6s ease, filter .6s ease;
+  filter:drop-shadow(0 0 7px rgba(207,225,255,.40));
+}
+.face.brk .ring .prog{stroke:url(#gIdle); filter:drop-shadow(0 0 5px rgba(200,208,222,.22))}
+.ringinner{display:flex; flex-direction:column; align-items:center; gap:4px; padding:0 18px; z-index:1}
+
+.phase{font-size:13px; color:var(--dim); letter-spacing:.5px; transition:color .4s ease}
+.time{
+  font-size:clamp(48px,17.5vw,80px); line-height:1.03; font-weight:800; letter-spacing:1px;
+  font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:isolate;
+  background:linear-gradient(180deg,#ffffff 4%,#f0f4fc 46%,#c2cfe4 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 5px 18px rgba(180,205,245,.20));
+  transition:filter .5s ease;
+}
+.time.small{font-size:clamp(36px,13.2vw,60px)}
+body.running .time{animation:breathe 4.2s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.011)}}
+.face .sub{font-size:12.5px; color:var(--dim); margin-top:8px; min-height:16px}
+
+/* ---------- أزرار ---------- */
+.presets{display:flex; gap:9px}
+.presets button{
+  flex:1; border:1px solid var(--edge); color:var(--txt); font:inherit; font-size:13px; font-weight:600;
+  padding:11px 4px; border-radius:18px; line-height:1.35;
+  background:linear-gradient(158deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
+  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18);
+  transition:border-color .25s ease, background .3s ease, box-shadow .3s ease, transform .1s ease;
+}
+.presets button:active{transform:scale(.975)}
+.presets button small{display:block; font-size:11px; color:var(--faint); font-weight:500; margin-top:3px}
+.presets button[aria-pressed="true"]{
+  border-color:rgba(255,255,255,.5);
+  background:linear-gradient(158deg,rgba(255,255,255,.22),rgba(255,255,255,.07));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 16px rgba(0,0,0,.3);
+}
+
+.custom{display:flex; gap:9px; align-items:flex-end; padding:12px; border-radius:22px}
+.field{flex:1; display:flex; flex-direction:column; gap:6px}
+.field label{font-size:11.5px; color:var(--dim); padding-inline-start:5px}
+.field input{
+  width:100%; font:inherit; font-size:17px; font-weight:700; color:var(--txt); text-align:center;
+  padding:12px 6px; border-radius:15px; border:1px solid var(--edge);
+  background:rgba(255,255,255,.05);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
+  transition:border-color .2s ease, background .2s ease;
+}
+.field input:focus{outline:none; border-color:rgba(255,255,255,.55); background:rgba(255,255,255,.10)}
+
+.controls{display:flex; gap:9px}
+.btn{
+  flex:1; border:1px solid var(--edge); color:var(--txt); font:inherit; font-size:16px; font-weight:700;
+  padding:15px 8px; border-radius:20px;
+  background:linear-gradient(158deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
+  -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
+  box-shadow:0 8px 20px rgba(3,7,16,.4),inset 0 1px 0 rgba(255,255,255,.22);
+  transition:transform .1s ease, box-shadow .3s ease, background .3s ease, color .3s ease;
+}
+.btn:active{transform:scale(.977)}
+.btn.go{
+  color:#0a1020; border-color:rgba(255,255,255,.7);
+  background:linear-gradient(165deg,#ffffff,#eaf0fa 52%,#cfd9ea);
+  box-shadow:0 10px 26px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.95),0 0 0 1px rgba(255,255,255,.12);
+}
+.btn.go.paused{
+  color:var(--txt);
+  background:linear-gradient(158deg,rgba(255,255,255,.20),rgba(255,255,255,.05));
+  border-color:rgba(255,255,255,.4);
+  box-shadow:0 8px 22px rgba(3,7,16,.4),inset 0 1px 0 rgba(255,255,255,.45);
+}
+.btn.ghost{flex:0 0 30%; font-size:13.5px; color:#d3dbe8; padding:15px 6px}
+
+.laps{padding:6px 16px 12px; max-height:34vh; overflow:auto; font-variant-numeric:tabular-nums}
+.laps .row{display:flex; justify-content:space-between; gap:8px; padding:11px 2px; border-bottom:1px solid rgba(255,255,255,.06); font-size:14.5px}
+.laps .row:last-child{border-bottom:0}
+.laps .row span:first-child{color:var(--dim)}
+.laps .row span:not(:first-child){color:#dfe7f4; direction:ltr; unicode-bidi:isolate; display:inline-block}
+.laps .empty{color:var(--faint); font-size:13px; padding:12px 2px; text-align:center}
+.hint{font-size:11.5px; color:var(--faint); text-align:center; line-height:1.55; padding:0 10px}
+.linkbtn{
+  align-self:center; border:0; background:transparent; color:var(--dim); font:inherit;
+  font-size:13px; padding:6px 14px; border-radius:999px; text-decoration:underline;
+  text-decoration-color:rgba(255,255,255,.22); text-underline-offset:4px;
+}
+.linkbtn:active{color:var(--txt)}
+.alarm{border-radius:20px; padding:0 14px; overflow:hidden}
+.alarm summary{
+  list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between;
+  padding:12px 2px; font-size:13.5px; color:var(--dim);
+}
+.alarm summary::-webkit-details-marker{display:none}
+.alarm summary b{color:var(--txt); font-size:13.5px; font-weight:600}
+.alarm summary::after{
+  content:"+"; font-size:17px; line-height:1; color:var(--dim); margin-inline-start:6px;
+  width:18px; text-align:center; transition:transform .2s ease;
+}
+.alarm[open] summary::after{content:"–"}
+.alarmbody{display:flex; flex-direction:column; gap:10px; padding:2px 2px 14px}
+.arow{display:flex; align-items:center; gap:10px}
+.arow label{font-size:12px; color:var(--dim); flex:0 0 auto}
+.arow b{font-size:12.5px; color:var(--txt); font-variant-numeric:tabular-nums; min-width:26px; text-align:center}
+.alarm select{
+  flex:1; font:inherit; font-size:14px; color:var(--txt); padding:10px 12px; border-radius:14px;
+  border:1px solid var(--edge); background:rgba(255,255,255,.06); appearance:none;
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+}
+.alarm select:focus{outline:none; border-color:rgba(255,255,255,.5)}
+.alarm select option{background:#0d1220; color:#f3f6fb}
+.alarm .btn.ghost{flex:0 0 auto; padding:10px 16px; font-size:13px}
+.alarm input[type=range]{
+  flex:1; -webkit-appearance:none; appearance:none; height:6px; border-radius:99px;
+  background:linear-gradient(90deg,rgba(255,255,255,.75),rgba(255,255,255,.18));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25);
+}
+.alarm input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none; width:22px; height:22px; border-radius:50%;
+  background:linear-gradient(160deg,#ffffff,#dfe7f4); border:0;
+  box-shadow:0 3px 10px rgba(0,0,0,.5),inset 0 1px 0 #fff;
+}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important; animation:none!important}}
+
+/* ---------- الموبايل بالعرض ---------- */
+@media (orientation:landscape) and (max-height:600px){
+  body{padding:calc(6px + env(safe-area-inset-top)) 14px calc(8px + env(safe-area-inset-bottom)); gap:9px}
+  header{gap:9px; padding:0}
+  .avatar{width:36px; height:36px}
+  .who .sub{display:none}
+  .who .brand{font-size:15px}
+  .chip{padding:5px 11px; font-size:11px; display:flex; align-items:center; gap:6px}
+  .chip b{display:inline; font-size:14px}
+  .tabs{max-width:360px; width:100%; margin-inline:auto; padding:5px}
+  .tabs button{padding:9px 8px; font-size:14px}
+  main{gap:10px}
+  #viewTimer.on, #viewStop.on{flex-direction:row; align-items:stretch; gap:12px}
+  #viewTimer .face, #viewStop .face{flex:1 1 48%; display:flex; flex-direction:column; justify-content:center; padding:10px 12px}
+  #viewTimer .side, #viewStop .side{flex:1 1 52%; justify-content:center; gap:9px}
+  .ringwrap{width:min(56vh,100%)}
+  .time{font-size:clamp(40px,11vh,60px)}
+  .time.small{font-size:clamp(34px,9.4vh,52px)}
+  .face .sub{margin-top:6px; font-size:11.5px}
+  .phase{font-size:12px}
+  .presets button{padding:9px 4px; font-size:12.5px}
+  .presets button small{font-size:10.5px; margin-top:1px}
+  .custom{padding:10px; gap:8px}
+  .field input{padding:9px 6px; font-size:15px}
+  .btn{padding:12px 8px; font-size:15px; border-radius:17px}
+  .btn.ghost{padding:11px 6px; font-size:12.5px}
+  .hint{display:none}
+  .laps{max-height:26vh; padding:4px 12px 8px}
+  .laps .row{padding:8px 2px; font-size:13.5px}
+}
+@media (orientation:landscape) and (max-height:400px){
+  body{gap:6px; padding-block:calc(4px + env(safe-area-inset-top)) calc(5px + env(safe-area-inset-bottom))}
+  .tabs{padding:4px}
+  .tabs button{padding:8px 8px; font-size:13.5px}
+  #viewTimer.on, #viewStop.on{gap:10px}
+  #viewTimer .face, #viewStop .face{padding:4px 10px}
+  #viewTimer .side, #viewStop .side{gap:6px}
+  .ringwrap{width:min(52vh,100%)}
+  .time{font-size:clamp(34px,10vh,52px)}
+  .time.small{font-size:clamp(28px,8.4vh,46px)}
+  .btn{padding:9px 8px; font-size:14px}
+  .presets button{padding:6px 4px; font-size:12px}
+  .custom{padding:8px}
+  .alarm summary{padding:8px 2px}
+  .face .sub{margin-top:3px; font-size:11px}
+  .laps{max-height:22vh}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="avatar"><img src="avatar.webp" alt="آدم" width="46" height="46"></div>
+  <div class="who">
+    <div class="brand">مذاكرة</div>
+    <div class="sub">تايمر وستوب واتش</div>
+  </div>
+  <div class="chip">جلسات النهاردة<b id="sessCount">0</b></div>
+</header>
+
+<nav class="tabs glass" role="tablist">
+  <button id="tabTimer" role="tab" aria-selected="true">تايمر</button>
+  <button id="tabStop" role="tab" aria-selected="false">ستوب واتش</button>
+</nav>
+
+<main>
+  <section class="view on" id="viewTimer">
+    <div class="face glass" id="face">
+      <div class="sheen" aria-hidden="true"></div>
+      <div class="ringwrap" id="tWrap">
+        <svg class="ring" viewBox="0 0 240 240" aria-hidden="true">
+          <defs>
+            <linearGradient id="gRun" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#dbe8ff"/><stop offset="1" stop-color="#9fb4d6"/>
+            </linearGradient>
+            <linearGradient id="gIdle" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#d8dee9"/><stop offset=".6" stop-color="#aab4c4"/><stop offset="1" stop-color="#7b8698"/>
+            </linearGradient>
+          </defs>
+          <circle class="track" cx="120" cy="120" r="104"/>
+          <circle class="prog" id="tRing" cx="120" cy="120" r="104"/>
+        </svg>
+        <div class="ringinner">
+          <div class="phase" id="phase">وقت المذاكرة</div>
+          <div class="time" id="tTime">25:00</div>
+        </div>
+      </div>
+      <div class="sub" id="tSub">25 دقيقة مذاكرة · 5 دقايق راحة</div>
+    </div>
+
+    <div class="side">
+    <div class="presets">
+      <button data-w="25" data-b="5" aria-pressed="true">25 / 5<small>بومودورو</small></button>
+      <button data-w="45" data-b="10" aria-pressed="false">45 / 10<small>مذاكرة طويلة</small></button>
+      <button data-w="50" data-b="10" aria-pressed="false">50 / 10<small>تركيز</small></button>
+    </div>
+
+    <div class="custom glass">
+      <div class="field">
+        <label for="wMin">مذاكرة (دقيقة)</label>
+        <input id="wMin" type="number" inputmode="numeric" min="1" max="180" value="25">
+      </div>
+      <div class="field">
+        <label for="bMin">راحة (دقيقة)</label>
+        <input id="bMin" type="number" inputmode="numeric" min="1" max="60" value="5">
+      </div>
+      <button class="btn ghost" id="btnSet">تطبيق</button>
+    </div>
+
+    <div class="controls">
+      <button class="btn go" id="btnStart">ابدأ</button>
+      <button class="btn" id="btnReset">تصفير</button>
+    </div>
+    <button class="linkbtn" id="btnSkip">تخطي الراحة</button>
+
+    <details class="alarm glass" id="alarmBox">
+      <summary><span>نغمة التنبيه</span><b id="alarmName">جرس</b></summary>
+      <div class="alarmbody">
+        <div class="arow">
+          <select id="alarmSel" aria-label="نغمة التنبيه">
+            <option value="bell.mp3">جرس</option>
+            <option value="beep.mp3">بيب</option>
+            <option value="soft.mp3">نغمة هادية</option>
+            <option value="none">صامت</option>
+          </select>
+          <button class="btn ghost" id="alarmTest" type="button">تجربة</button>
+        </div>
+        <div class="arow">
+          <label for="alarmVol">الصوت</label>
+          <input id="alarmVol" type="range" min="0" max="100" step="5" value="70" aria-label="مستوى الصوت">
+          <b id="volVal">70</b>
+        </div>
+      </div>
+    </details>
+
+    <div class="hint">التايمر بيمشي صح حتى لو الشاشة اتقفلت · صوت واهتزاز لما الوقت يخلص</div>
+    </div>
+  </section>
+
+  <section class="view" id="viewStop">
+    <div class="face glass">
+      <div class="sheen" aria-hidden="true"></div>
+      <div class="ringwrap" id="sWrap">
+        <svg class="ring" viewBox="0 0 240 240" aria-hidden="true">
+          <defs>
+            <linearGradient id="gSw" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#dbe8ff"/><stop offset="1" stop-color="#9fb4d6"/>
+            </linearGradient>
+          </defs>
+          <circle class="track" cx="120" cy="120" r="104"/>
+          <circle class="prog" id="sRing" cx="120" cy="120" r="104" style="stroke:url(#gSw); stroke-dashoffset:0"/>
+        </svg>
+        <div class="ringinner">
+          <div class="phase">ستوب واتش</div>
+          <div class="time small" id="sTime">00:00.0</div>
+        </div>
+      </div>
+      <div class="sub" id="sSub">&nbsp;</div>
+    </div>
+    <div class="side">
+    <div class="controls">
+      <button class="btn go" id="sStart">ابدأ</button>
+      <button class="btn" id="sLap">لفة</button>
+    </div>
+    <div class="controls">
+      <button class="btn" id="sReset">تصفير</button>
+    </div>
+    <div class="laps glass" id="lapBox"><div class="empty">مفيش لفات لسه</div></div>
+    </div>
+  </section>
+</main>
+
+<audio id="alarmAudio" preload="auto" playsinline></audio>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var pad=function(n){return (n<10?"0":"")+n};
+var RING_C=653.45;
+
+/* ---------- صوت + اهتزاز ---------- */
+var AC=null;
+function beep(times){
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==="suspended") AC.resume();
+    var n=times||2;
+    for(var i=0;i<n;i++){
+      var o=AC.createOscillator(), g=AC.createGain(), t0=AC.currentTime+i*0.42;
+      o.type="sine"; o.frequency.setValueAtTime(i%2?880:660,t0);
+      g.gain.setValueAtTime(0.0001,t0);
+      g.gain.exponentialRampToValueAtTime(0.32,t0+0.04);
+      g.gain.exponentialRampToValueAtTime(0.0001,t0+0.36);
+      o.connect(g); g.connect(AC.destination); o.start(t0); o.stop(t0+0.38);
+    }
+  }catch(e){}
+  try{ if(navigator.vibrate) navigator.vibrate([160,90,160,90,260]); }catch(e){}
+}
+
+/* ---------- عدّاد الجلسات ---------- */
+function dayKey(){var d=new Date();return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate()}
+function getSessions(){
+  try{
+    var o=JSON.parse(localStorage.getItem("st_sessions")||"{}");
+    return o.d===dayKey()?(o.n||0):0;
+  }catch(e){return 0}
+}
+function addSession(){
+  var n=getSessions()+1;
+  try{localStorage.setItem("st_sessions",JSON.stringify({d:dayKey(),n:n}))}catch(e){}
+  paintSessions();
+}
+function paintSessions(){$("sessCount").textContent=getSessions()}
+
+/* ---------- شاشة صاحية ---------- */
+var lock=null;
+function keepAwake(){
+  try{
+    if(!("wakeLock" in navigator)||lock) return;
+    navigator.wakeLock.request("screen").then(function(l){
+      lock=l;
+      l.addEventListener("release",function(){lock=null});
+    }).catch(function(){});
+  }catch(e){}
+}
+function releaseAwake(){ try{ if(lock){lock.release();lock=null;} }catch(e){} }
+
+/* ---------- ملاءمة الأرقام جوه الدايرة ---------- */
+function fitDigits(el,wrap){
+  if(!el||!wrap) return;
+  el.style.fontSize="";
+  var avail=Math.round(wrap.clientWidth*0.80);
+  if(avail<40) return;
+  var w=Math.max(el.scrollWidth,el.getBoundingClientRect().width);
+  if(w>avail){
+    var cur=parseFloat(getComputedStyle(el).fontSize)||0;
+    if(cur>0){
+      var size=Math.floor(cur*(avail/w))-1;
+      if(size>18) el.style.fontSize=size+"px";
+    }
+  }
+}
+function fitAll(){ fitDigits($("tTime"),$("tWrap")); fitDigits($("sTime"),$("sWrap")); }
+
+/* ---------- نغمة التنبيه ---------- */
+var AL={file:"bell.mp3",vol:70}, unlocked=false, alarmEl=$("alarmAudio");
+var AL_NAMES={"bell.mp3":"جرس","beep.mp3":"بيب","soft.mp3":"نغمة هادية","none":"صامت"};
+function alSave(){ try{localStorage.setItem("st_alarm",JSON.stringify(AL))}catch(e){} }
+function alPaint(){
+  $("alarmName").textContent=AL_NAMES[AL.file]||"جرس";
+  $("volVal").textContent=AL.vol;
+}
+function alApply(){
+  if(AL.file==="none"){ try{alarmEl.removeAttribute("src"); alarmEl.load();}catch(e){} return; }
+  if(alarmEl.getAttribute("src")!==AL.file){ try{alarmEl.src=AL.file; alarmEl.load();}catch(e){} }
+  try{alarmEl.volume=Math.max(0,Math.min(1,AL.vol/100))}catch(e){}
+}
+function alLoad(){
+  try{
+    var o=JSON.parse(localStorage.getItem("st_alarm")||"null");
+    if(o&&o.file){ AL.file=o.file; }
+    if(o&&typeof o.vol==="number"){ AL.vol=o.vol; }
+  }catch(e){}
+  if(!AL_NAMES[AL.file]) AL.file="bell.mp3";
+  $("alarmSel").value=AL.file; $("alarmVol").value=AL.vol;
+  alPaint(); alApply();
+}
+function alPlay(){
+  if(AL.file==="none") return;
+  try{
+    alApply();
+    alarmEl.currentTime=0;
+    var p=alarmEl.play();
+    if(p&&p.catch) p.catch(function(){ beep(2); });
+  }catch(e){ beep(2); }
+}
+function alUnlock(){
+  if(unlocked||AL.file==="none") return;
+  try{
+    alApply();
+    var v=alarmEl.volume;
+    alarmEl.volume=0;
+    var p=alarmEl.play();
+    if(p&&p.then){
+      p.then(function(){ alarmEl.pause(); alarmEl.currentTime=0; alarmEl.volume=v; unlocked=true; })
+       .catch(function(){ alarmEl.volume=v; });
+    }else{ alarmEl.pause(); alarmEl.volume=v; unlocked=true; }
+  }catch(e){}
+}
+
+/* ---------- التايمر ---------- */
+var T={work:25,brk:5,phase:"work",running:false,left:25*60000,endAt:0,counted:false};
+
+function tSave(){ try{localStorage.setItem("st_timer",JSON.stringify(T))}catch(e){} }
+function tLoad(){
+  try{
+    var o=JSON.parse(localStorage.getItem("st_timer")||"null");
+    if(!o||typeof o.left!=="number") return;
+    T.work=o.work||25; T.brk=o.brk||5;
+    T.phase=o.phase==="break"?"break":"work";
+    T.running=!!o.running; T.left=o.left; T.endAt=o.endAt||0; T.counted=!!o.counted;
+    if(T.running){
+      T.left=T.endAt-Date.now();
+      if(T.left<=0){ T.running=false; T.left=0; }
+    }
+    $("wMin").value=T.work; $("bMin").value=T.brk;
+  }catch(e){}
+}
+function tTotal(){ return (T.phase==="work"?T.work:T.brk)*60000; }
+function fmtMin(ms){
+  var s=Math.max(0,Math.ceil(ms/1000));
+  return pad(Math.floor(s/60))+":"+pad(s%60);
+}
+function tPaint(){
+  $("tTime").textContent=fmtMin(T.left);
+  $("phase").textContent=T.phase==="work"?"وقت المذاكرة":"وقت الراحة";
+  $("tSub").textContent=T.work+" دقيقة مذاكرة · "+T.brk+" دقايق راحة";
+  $("face").classList.toggle("brk",T.phase==="break");
+  var pct=T.left/tTotal();
+  if(pct>1) pct=1;
+  if(pct<0) pct=0;
+  $("tRing").style.strokeDashoffset=String(RING_C*(1-pct));
+  var st=$("btnStart");
+  st.textContent=T.running?"وقف مؤقت":"ابدأ";
+  st.classList.toggle("paused",!T.running&&T.left<tTotal()&&T.left>0);
+  document.body.classList.toggle("running",T.running);
+  document.title=T.running?(fmtMin(T.left)+" · "+(T.phase==="work"?"مذاكرة":"راحة")):"مذاكرة · تايمر وستوب واتش";
+  fitDigits($("tTime"),$("tWrap"));
+}
+function tTick(){
+  if(!T.running) return;
+  T.left=T.endAt-Date.now();
+  if(T.left<=0){ tFinish(); return; }
+  tPaint();
+}
+function tStart(){
+  if(T.running) return;
+  if(T.left<=0) T.left=tTotal();
+  T.running=true; T.counted=false;
+  T.endAt=Date.now()+T.left;
+  keepAwake(); alUnlock(); tSave(); tPaint();
+}
+function tPause(){
+  if(!T.running) return;
+  T.left=Math.max(0,T.endAt-Date.now());
+  T.running=false; releaseAwake(); tSave(); tPaint();
+}
+function tFinish(){
+  var wasWork=(T.phase==="work");
+  T.running=false; T.left=0;
+  if(wasWork&&!T.counted){ T.counted=true; addSession(); }
+  alPlay();
+  if(wasWork){
+    T.phase="break"; T.left=T.brk*60000; T.counted=false;
+    T.running=true; T.endAt=Date.now()+T.left;
+  }else{
+    T.phase="work"; T.left=T.work*60000; T.counted=false;
+    releaseAwake();
+  }
+  tSave(); tPaint();
+}
+function tReset(){
+  T.running=false; releaseAwake();
+  T.phase="work"; T.left=T.work*60000; T.counted=false;
+  tSave(); tPaint();
+}
+function setPreset(w,b,btn){
+  T.work=w; T.brk=b; T.running=false; T.phase="work"; T.left=w*60000; T.counted=false;
+  $("wMin").value=w; $("bMin").value=b;
+  var bs=document.querySelectorAll(".presets button");
+  for(var i=0;i<bs.length;i++) bs[i].setAttribute("aria-pressed",bs[i]===btn?"true":"false");
+  releaseAwake(); tSave(); tPaint();
+}
+
+/* ---------- الستوب واتش ---------- */
+var S={running:false,base:0,start:0,laps:[]};
+function sNow(){ return S.running?S.base+(Date.now()-S.start):S.base; }
+function fmtSw(ms){
+  var t=Math.max(0,ms), cs=Math.floor(t/100)%10, s=Math.floor(t/1000)%60,
+      m=Math.floor(t/60000)%60, h=Math.floor(t/3600000);
+  return (h?h+":":"")+pad(m)+":"+pad(s)+"."+cs;
+}
+function sPaint(){
+  $("sTime").textContent=fmtSw(sNow());
+  $("sStart").textContent=S.running?"وقف":"ابدأ";
+  document.body.classList.toggle("running",S.running);
+  if(S.running) document.title=fmtSw(sNow())+" · ستوب واتش";
+  fitDigits($("sTime"),$("sWrap"));
+}
+function sTick(){ if(S.running) sPaint(); }
+function sToggle(){
+  if(S.running){
+    S.base=sNow(); S.running=false; releaseAwake();
+    $("sSub").textContent="وقفت عند "+fmtSw(S.base);
+  }else{
+    S.start=Date.now(); S.running=true; keepAwake(); alUnlock(); $("sSub").innerHTML="&nbsp;";
+  }
+  sPaint();
+}
+function sLap(){
+  if(!S.running) return;
+  S.laps.unshift(sNow());
+  var box=$("lapBox"), html="";
+  for(var i=0;i<S.laps.length;i++){
+    var prev=(i<S.laps.length-1)?S.laps[i+1]:0;
+    html+='<div class="row"><span>لفة '+(S.laps.length-i)+'</span><span>'+fmtSw(S.laps[i])+'</span><span>+'+fmtSw(S.laps[i]-prev)+'</span></div>';
+  }
+  box.innerHTML=html;
+}
+function sReset(){
+  S.running=false; S.base=0; S.laps=[]; releaseAwake();
+  $("lapBox").innerHTML='<div class="empty">مفيش لفات لسه</div>';
+  $("sSub").innerHTML="&nbsp;";
+  sPaint(); document.title="مذاكرة · تايمر وستوب واتش";
+}
+
+/* ---------- التابات ---------- */
+function showTab(which){
+  var t=which==="timer";
+  $("viewTimer").classList.toggle("on",t);
+  $("viewStop").classList.toggle("on",!t);
+  $("tabTimer").setAttribute("aria-selected",t?"true":"false");
+  $("tabStop").setAttribute("aria-selected",t?"false":"true");
+  document.body.classList.remove("running");
+  try{localStorage.setItem("st_tab",which)}catch(e){}
+}
+
+/* ---------- ربط ---------- */
+$("tabTimer").onclick=function(){showTab("timer");tPaint()};
+$("tabStop").onclick=function(){showTab("stop");sPaint()};
+$("btnStart").onclick=function(){ T.running?tPause():tStart(); };
+$("btnReset").onclick=tReset;
+$("btnSkip").onclick=function(){
+  if(T.phase==="break"){ T.phase="work"; T.left=T.work*60000; T.running=false; T.counted=false; releaseAwake(); tSave(); tPaint(); }
+  else { T.left=0; tFinish(); }
+};
+$("btnSet").onclick=function(){
+  var w=parseInt($("wMin").value,10), b=parseInt($("bMin").value,10);
+  if(!w||w<1) w=25; if(w>180) w=180;
+  if(!b||b<1) b=5; if(b>60) b=60;
+  $("wMin").value=w; $("bMin").value=b;
+  setPreset(w,b,null);
+};
+var pbtns=document.querySelectorAll(".presets button");
+for(var i=0;i<pbtns.length;i++){
+  (function(b){ b.onclick=function(){ setPreset(parseInt(b.dataset.w,10),parseInt(b.dataset.b,10),b); }; })(pbtns[i]);
+}
+$("alarmSel").onchange=function(){
+  AL.file=this.value; alSave(); alPaint(); alApply(); unlocked=false;
+};
+$("alarmVol").oninput=function(){
+  AL.vol=parseInt(this.value,10)||0; alSave(); alPaint();
+  try{alarmEl.volume=Math.max(0,Math.min(1,AL.vol/100))}catch(e){}
+};
+$("alarmTest").onclick=function(){ alPlay(); };
+
+$("sStart").onclick=sToggle;
+$("sLap").onclick=sLap;
+$("sReset").onclick=sReset;
+
+/* ---------- مزامنة الوقت الحقيقي ---------- */
+setInterval(function(){ tTick(); sTick(); },250);
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden){ releaseAwake(); return; }
+  tTick(); sTick();
+  if(T.running||S.running) keepAwake();
+});
+window.addEventListener("focus",function(){ tTick(); sTick(); fitAll(); });
+window.addEventListener("resize",function(){ fitAll(); });
+window.addEventListener("orientationchange",function(){ setTimeout(fitAll,250); });
+
+/* ---------- تشغيل ---------- */
+paintSessions();
+alLoad();
+tLoad(); tPaint(); sPaint(); fitAll();
+try{ if(localStorage.getItem("st_tab")==="stop") showTab("stop"); }catch(e){}
+if("serviceWorker" in navigator){
+  window.addEventListener("load",function(){
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  });
+}
+window.STUDY={T:T,S:S,AL:AL,tTick:tTick,tFinish:tFinish,tStart:tStart,tPaint:tPaint,sPaint:sPaint,alPlay:alPlay,alApply:alApply};
+})();
+</script>
+</body>
+</html>
