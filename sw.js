@@ -1,5 +1,5 @@
 /* مذاكرة - أوفلاين */
-var CACHE = "study-timer-v2";
+var CACHE = "study-timer-v3";
 var ASSETS = ["./", "./index.html", "./manifest.json", "./avatar.webp", "./icon-192.png", "./icon-512.png", "./bell.mp3", "./beep.mp3", "./soft.mp3"];
 
 self.addEventListener("install", function (e) {

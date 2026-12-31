@@ -13,17 +13,17 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
   --txt:#f3f6fb; --dim:#98a2b4; --faint:#6f7889;
-  --edge:rgba(255,255,255,.15);
+  --edge:rgba(255,255,255,.20);
   --glass:linear-gradient(158deg,rgba(255,255,255,.105),rgba(255,255,255,.035) 48%,rgba(255,255,255,.014));
   --ice:#cfe1ff;
-  --r:26px;
+  --r:18px;
 }
 html,body{margin:0;min-height:100%}
 body{
   background:#070a12; color:var(--txt);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Naskh Arabic",sans-serif;
-  padding:calc(12px + env(safe-area-inset-top)) 16px calc(6px + env(safe-area-inset-bottom));
-  display:flex; flex-direction:column; gap:12px;
+  padding:calc(12px + env(safe-area-inset-top)) 12px calc(8px + env(safe-area-inset-bottom));
+  display:flex; flex-direction:column; gap:10px;
   min-height:100vh; overflow-x:hidden;
 }
 body::before{
@@ -33,17 +33,17 @@ body::before{
     radial-gradient(46% 34% at 6% 18%,rgba(140,154,180,.22),transparent 72%),
     radial-gradient(56% 42% at 46% 100%,rgba(34,60,110,.44),transparent 74%),
     radial-gradient(30% 26% at 92% 78%,rgba(88,112,158,.24),transparent 72%);
-  filter:blur(14px);
+  filter:blur(7px);
 }
 
 .glass{
   position:relative;
-  background:var(--glass);
-  border:1px solid var(--edge);
-  border-radius:var(--r);
-  -webkit-backdrop-filter:blur(20px) saturate(125%);
-  backdrop-filter:blur(20px) saturate(125%);
-  box-shadow:0 16px 38px rgba(3,7,16,.55),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.04);
+  background:linear-gradient(155deg,rgba(255,255,255,.075),rgba(255,255,255,.025) 52%,rgba(255,255,255,.012));
+  border:1px solid rgba(255,255,255,.20);
+  border-radius:18px;
+  -webkit-backdrop-filter:blur(8px) saturate(112%);
+  backdrop-filter:blur(8px) saturate(112%);
+  box-shadow:0 8px 20px rgba(3,7,16,.34),inset 0 1px 0 rgba(255,255,255,.20);
 }
 
 /* ---------- الهيدر ---------- */
@@ -52,7 +52,7 @@ header{display:flex; align-items:center; gap:11px; padding:0 4px}
   width:46px; height:46px; border-radius:50%; padding:2px; flex:0 0 auto;
   background:linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,.08));
   box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.5);
-  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
 }
 .avatar img{width:100%; height:100%; border-radius:50%; object-fit:cover; display:block}
 .who{display:flex; flex-direction:column; gap:2px; line-height:1.25}
@@ -62,16 +62,16 @@ header{display:flex; align-items:center; gap:11px; padding:0 4px}
   margin-inline-start:auto; font-size:12px; color:var(--dim); padding:9px 13px; border-radius:999px;
   background:linear-gradient(158deg,rgba(255,255,255,.11),rgba(255,255,255,.035));
   border:1px solid var(--edge); white-space:nowrap; text-align:center;
-  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.2);
 }
 .chip b{display:block; color:var(--txt); font-size:16px; font-variant-numeric:tabular-nums; line-height:1.3}
 
 /* ---------- تابات ---------- */
-.tabs{display:flex; gap:6px; padding:6px; border-radius:999px}
+.tabs{display:flex; gap:6px; padding:6px; border-radius:14px}
 .tabs button{
   flex:1; border:0; background:transparent; color:var(--dim);
-  font:inherit; font-size:15px; font-weight:600; padding:12px 8px; border-radius:999px;
+  font:inherit; font-size:15px; font-weight:600; padding:10px 8px; border-radius:12px;
   transition:color .25s ease, background .3s ease, box-shadow .3s ease;
 }
 .tabs button[aria-selected="true"]{
@@ -87,52 +87,40 @@ main{display:flex; flex-direction:column; gap:12px; flex:1}
 @keyframes fadeIn{from{opacity:0; transform:translateY(7px)}to{opacity:1; transform:none}}
 
 /* ---------- وش الساعة ---------- */
-.face{padding:18px 16px 16px; text-align:center; overflow:hidden}
+.face{padding:18px 14px 14px; text-align:center; overflow:hidden; border-radius:20px}
 .face::after{
   content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
-  background:radial-gradient(120% 66% at 50% -14%,rgba(255,255,255,.17),transparent 60%);
+  background:linear-gradient(180deg,rgba(255,255,255,.065),transparent 44%);
 }
-.face .sheen{
-  position:absolute; inset:-45%; pointer-events:none; opacity:.5;
-  background:linear-gradient(112deg,transparent 38%,rgba(255,255,255,.10) 48%,rgba(255,255,255,.015) 55%,transparent 66%);
-  animation:sheen 11s ease-in-out infinite;
-}
-@keyframes sheen{0%,100%{transform:translateX(-26%)}50%{transform:translateX(26%)}}
-.face.brk{opacity:.94}
-
-.ringwrap{position:relative; width:min(62vw,34vh,242px); aspect-ratio:1; margin:0 auto; display:grid; place-items:center}
-.ring{position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg)}
-.ring .track{fill:none; stroke:rgba(255,255,255,.085); stroke-width:8}
-.ring .prog{
-  fill:none; stroke:url(#gRun); stroke-width:8; stroke-linecap:round;
-  stroke-dasharray:653.45; stroke-dashoffset:653.45;
-  transition:stroke-dashoffset .3s linear, stroke .6s ease, filter .6s ease;
-  filter:drop-shadow(0 0 7px rgba(207,225,255,.40));
-}
-.face.brk .ring .prog{stroke:url(#gIdle); filter:drop-shadow(0 0 5px rgba(200,208,222,.22))}
-.ringinner{display:flex; flex-direction:column; align-items:center; gap:4px; padding:0 18px; z-index:1}
-
-.phase{font-size:13px; color:var(--dim); letter-spacing:.5px; transition:color .4s ease}
+.face .sheen{display:none}
+.face.brk .progress-fill{background:linear-gradient(90deg,rgba(205,214,228,.55),rgba(241,244,249,.88))}
+.face.brk{opacity:.96}
+.readout{position:relative; z-index:1; width:100%; min-width:0; display:flex; flex-direction:column; align-items:center; gap:7px}
+.phase{font-size:13px; color:var(--dim); letter-spacing:.2px; transition:color .4s ease}
 .time{
-  font-size:clamp(48px,17.5vw,80px); line-height:1.03; font-weight:800; letter-spacing:1px;
-  font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:isolate;
+  display:block; width:100%; max-width:100%; min-width:0;
+  font-size:clamp(70px,25.5vw,108px); line-height:1; font-weight:780; letter-spacing:-.075em;
+  font-variant-numeric:tabular-nums lining-nums; font-feature-settings:"tnum" 1; direction:ltr; unicode-bidi:isolate;
+  white-space:nowrap;
   background:linear-gradient(180deg,#ffffff 4%,#f0f4fc 46%,#c2cfe4 100%);
   -webkit-background-clip:text; background-clip:text; color:transparent;
-  filter:drop-shadow(0 5px 18px rgba(180,205,245,.20));
+  filter:drop-shadow(0 3px 10px rgba(180,205,245,.15));
   transition:filter .5s ease;
 }
-.time.small{font-size:clamp(36px,13.2vw,60px)}
+.time.small{font-size:clamp(40px,14vw,62px); letter-spacing:-.065em}
 body.running .time{animation:breathe 4.2s ease-in-out infinite}
-@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.011)}}
-.face .sub{font-size:12.5px; color:var(--dim); margin-top:8px; min-height:16px}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.006)}}
+.progress{position:relative; width:100%; height:4px; overflow:hidden; border-radius:3px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.09); direction:ltr}
+.progress-fill{height:100%; width:100%; transform:scaleX(1); transform-origin:left center; border-radius:inherit; background:linear-gradient(90deg,#c6d8f6,#fff); box-shadow:0 0 8px rgba(207,225,255,.22); transition:transform .25s linear,background .4s ease}
+.face .sub{position:relative; z-index:1; font-size:12.5px; color:var(--dim); margin-top:10px; min-height:16px}
 
 /* ---------- أزرار ---------- */
 .presets{display:flex; gap:9px}
 .presets button{
   flex:1; border:1px solid var(--edge); color:var(--txt); font:inherit; font-size:13px; font-weight:600;
-  padding:11px 4px; border-radius:18px; line-height:1.35;
+  padding:11px 4px; border-radius:14px; line-height:1.35;
   background:linear-gradient(158deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
-  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.18);
   transition:border-color .25s ease, background .3s ease, box-shadow .3s ease, transform .1s ease;
 }
@@ -144,14 +132,14 @@ body.running .time{animation:breathe 4.2s ease-in-out infinite}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 16px rgba(0,0,0,.3);
 }
 
-.custom{display:flex; gap:9px; align-items:flex-end; padding:12px; border-radius:22px}
+.custom{display:flex; gap:9px; align-items:flex-end; padding:12px; border-radius:16px}
 .field{flex:1; display:flex; flex-direction:column; gap:6px}
 .field label{font-size:11.5px; color:var(--dim); padding-inline-start:5px}
 .field input{
   width:100%; font:inherit; font-size:17px; font-weight:700; color:var(--txt); text-align:center;
-  padding:12px 6px; border-radius:15px; border:1px solid var(--edge);
+  padding:12px 6px; border-radius:12px; border:1px solid var(--edge);
   background:rgba(255,255,255,.05);
-  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
   transition:border-color .2s ease, background .2s ease;
 }
@@ -160,9 +148,9 @@ body.running .time{animation:breathe 4.2s ease-in-out infinite}
 .controls{display:flex; gap:9px}
 .btn{
   flex:1; border:1px solid var(--edge); color:var(--txt); font:inherit; font-size:16px; font-weight:700;
-  padding:15px 8px; border-radius:20px;
+  padding:14px 8px; border-radius:14px;
   background:linear-gradient(158deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
-  -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px);
   box-shadow:0 8px 20px rgba(3,7,16,.4),inset 0 1px 0 rgba(255,255,255,.22);
   transition:transform .1s ease, box-shadow .3s ease, background .3s ease, color .3s ease;
 }
@@ -189,11 +177,11 @@ body.running .time{animation:breathe 4.2s ease-in-out infinite}
 .hint{font-size:11.5px; color:var(--faint); text-align:center; line-height:1.45; padding:0 10px}
 .linkbtn{
   align-self:center; border:0; background:transparent; color:var(--dim); font:inherit;
-  font-size:13px; padding:6px 14px; border-radius:999px; text-decoration:underline;
+  font-size:13px; padding:6px 14px; border-radius:12px; text-decoration:underline;
   text-decoration-color:rgba(255,255,255,.22); text-underline-offset:4px;
 }
 .linkbtn:active{color:var(--txt)}
-.alarm{border-radius:20px; padding:0 14px; overflow:hidden}
+.alarm{border-radius:15px; padding:0 14px; overflow:hidden}
 .alarm summary{
   list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between;
   padding:12px 2px; font-size:13.5px; color:var(--dim);
@@ -212,7 +200,7 @@ body.running .time{animation:breathe 4.2s ease-in-out infinite}
 .alarm select{
   flex:1; font:inherit; font-size:14px; color:var(--txt); padding:10px 12px; border-radius:14px;
   border:1px solid var(--edge); background:rgba(255,255,255,.06); appearance:none;
-  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
 }
 .alarm select:focus{outline:none; border-color:rgba(255,255,255,.5)}
 .alarm select option{background:#0d1220; color:#f3f6fb}
@@ -232,50 +220,49 @@ body.running .time{animation:breathe 4.2s ease-in-out infinite}
 
 /* ---------- الموبايل بالعرض ---------- */
 @media (orientation:landscape) and (max-height:600px){
-  body{padding:calc(6px + env(safe-area-inset-top)) 14px calc(8px + env(safe-area-inset-bottom)); gap:9px}
+  body{padding:calc(6px + env(safe-area-inset-top)) 12px calc(8px + env(safe-area-inset-bottom)); gap:8px}
   header{gap:9px; padding:0}
   .avatar{width:36px; height:36px}
   .who .sub{display:none}
   .who .brand{font-size:15px}
-  .chip{padding:5px 11px; font-size:11px; display:flex; align-items:center; gap:6px}
+  .chip{padding:6px 10px; font-size:11px; display:flex; align-items:center; gap:6px}
   .chip b{display:inline; font-size:14px}
-  .tabs{max-width:360px; width:100%; margin-inline:auto; padding:5px}
-  .tabs button{padding:9px 8px; font-size:14px}
-  main{gap:10px}
-  #viewTimer.on, #viewStop.on{flex-direction:row; align-items:stretch; gap:12px}
-  #viewTimer .face, #viewStop .face{flex:1 1 48%; display:flex; flex-direction:column; justify-content:center; padding:10px 12px}
-  #viewTimer .side, #viewStop .side{flex:1 1 52%; justify-content:center; gap:9px}
-  .ringwrap{width:min(56vh,100%)}
-  .time{font-size:clamp(40px,11vh,60px)}
-  .time.small{font-size:clamp(34px,9.4vh,52px)}
-  .face .sub{margin-top:6px; font-size:11.5px}
+  .tabs{max-width:440px; width:100%; margin-inline:auto; padding:4px}
+  .tabs button{padding:8px; font-size:14px}
+  main{gap:8px}
+  #viewTimer.on,#viewStop.on{flex-direction:column; align-items:stretch; gap:8px}
+  #viewTimer .face,#viewStop .face{width:100%; flex:0 0 auto; padding:8px 12px}
+  #viewTimer .side,#viewStop .side{width:100%; flex:0 0 auto; gap:7px}
+  .readout{gap:4px}
+  .time{font-size:clamp(56px,13vw,88px)}
+  .time.small{font-size:clamp(38px,8vw,54px)}
+  .face .sub{margin-top:5px; font-size:11.5px}
   .phase{font-size:12px}
-  .presets button{padding:9px 4px; font-size:12.5px}
+  .presets button{padding:8px 4px; font-size:12.5px}
   .presets button small{font-size:10.5px; margin-top:1px}
-  .custom{padding:10px; gap:8px}
-  .field input{padding:9px 6px; font-size:15px}
-  .btn{padding:12px 8px; font-size:15px; border-radius:17px}
-  .btn.ghost{padding:11px 6px; font-size:12.5px}
+  .custom{padding:9px; gap:8px}
+  .field input{padding:8px 6px; font-size:15px}
+  .btn{padding:10px 8px; font-size:14.5px}
+  .btn.ghost{padding:10px 6px; font-size:12.5px}
   .hint{display:none}
-  .laps{max-height:26vh; padding:4px 12px 8px}
-  .laps .row{padding:8px 2px; font-size:13.5px}
+  .laps{max-height:24vh; padding:4px 12px 8px}
+  .laps .row{padding:7px 2px; font-size:13px}
 }
 @media (orientation:landscape) and (max-height:400px){
-  body{gap:6px; padding-block:calc(4px + env(safe-area-inset-top)) calc(5px + env(safe-area-inset-bottom))}
-  .tabs{padding:4px}
-  .tabs button{padding:8px 8px; font-size:13.5px}
-  #viewTimer.on, #viewStop.on{gap:10px}
-  #viewTimer .face, #viewStop .face{padding:4px 10px}
-  #viewTimer .side, #viewStop .side{gap:6px}
-  .ringwrap{width:min(52vh,100%)}
-  .time{font-size:clamp(34px,10vh,52px)}
-  .time.small{font-size:clamp(28px,8.4vh,46px)}
-  .btn{padding:9px 8px; font-size:14px}
-  .presets button{padding:6px 4px; font-size:12px}
-  .custom{padding:8px}
-  .alarm summary{padding:8px 2px}
-  .face .sub{margin-top:3px; font-size:11px}
-  .laps{max-height:22vh}
+  body{gap:5px; padding-block:calc(4px + env(safe-area-inset-top)) calc(5px + env(safe-area-inset-bottom))}
+  .tabs{padding:3px}
+  .tabs button{padding:7px 8px; font-size:13px}
+  #viewTimer.on,#viewStop.on{gap:6px}
+  #viewTimer .face,#viewStop .face{padding:5px 10px}
+  #viewTimer .side,#viewStop .side{gap:5px}
+  .time{font-size:clamp(48px,12vw,72px)}
+  .time.small{font-size:clamp(34px,7vw,46px)}
+  .btn{padding:8px 8px; font-size:13.5px}
+  .presets button{padding:5px 4px; font-size:11.5px}
+  .custom{padding:7px}
+  .alarm summary{padding:7px 2px}
+  .face .sub{margin-top:3px; font-size:10.5px}
+  .laps{max-height:20vh}
 }
 </style>
 </head>
@@ -298,23 +285,11 @@ body.running .time{animation:breathe 4.2s ease-in-out infinite}
 <main>
   <section class="view on" id="viewTimer">
     <div class="face glass" id="face">
-      <div class="sheen" aria-hidden="true"></div>
-      <div class="ringwrap" id="tWrap">
-        <svg class="ring" viewBox="0 0 240 240" aria-hidden="true">
-          <defs>
-            <linearGradient id="gRun" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#dbe8ff"/><stop offset="1" stop-color="#9fb4d6"/>
-            </linearGradient>
-            <linearGradient id="gIdle" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#d8dee9"/><stop offset=".6" stop-color="#aab4c4"/><stop offset="1" stop-color="#7b8698"/>
-            </linearGradient>
-          </defs>
-          <circle class="track" cx="120" cy="120" r="104"/>
-          <circle class="prog" id="tRing" cx="120" cy="120" r="104"/>
-        </svg>
-        <div class="ringinner">
-          <div class="phase" id="phase">وقت المذاكرة</div>
-          <div class="time" id="tTime">25:00</div>
+      <div class="readout">
+        <div class="phase" id="phase">وقت المذاكرة</div>
+        <div class="time" id="tTime">25:00</div>
+        <div class="progress" id="tProgress" role="progressbar" aria-label="الوقت المتبقي" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+          <div class="progress-fill"></div>
         </div>
       </div>
       <div class="sub" id="tSub">25 دقيقة مذاكرة · 5 دقايق راحة</div>
@@ -371,20 +346,11 @@ body.running .time{animation:breathe 4.2s ease-in-out infinite}
 
   <section class="view" id="viewStop">
     <div class="face glass">
-      <div class="sheen" aria-hidden="true"></div>
-      <div class="ringwrap" id="sWrap">
-        <svg class="ring" viewBox="0 0 240 240" aria-hidden="true">
-          <defs>
-            <linearGradient id="gSw" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#dbe8ff"/><stop offset="1" stop-color="#9fb4d6"/>
-            </linearGradient>
-          </defs>
-          <circle class="track" cx="120" cy="120" r="104"/>
-          <circle class="prog" id="sRing" cx="120" cy="120" r="104" style="stroke:url(#gSw); stroke-dashoffset:0"/>
-        </svg>
-        <div class="ringinner">
-          <div class="phase">ستوب واتش</div>
-          <div class="time small" id="sTime">00:00.0</div>
+      <div class="readout">
+        <div class="phase">ستوب واتش</div>
+        <div class="time small" id="sTime">00:00.0</div>
+        <div class="progress" id="sProgress" role="progressbar" aria-label="تقدم الدقيقة الحالية" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-fill"></div>
         </div>
       </div>
       <div class="sub" id="sSub">&nbsp;</div>
@@ -409,7 +375,6 @@ body.running .time{animation:breathe 4.2s ease-in-out infinite}
 "use strict";
 var $=function(id){return document.getElementById(id)};
 var pad=function(n){return (n<10?"0":"")+n};
-var RING_C=653.45;
 
 /* ---------- صوت + اهتزاز ---------- */
 var AC=null;
@@ -457,23 +422,6 @@ function keepAwake(){
   }catch(e){}
 }
 function releaseAwake(){ try{ if(lock){lock.release();lock=null;} }catch(e){} }
-
-/* ---------- ملاءمة الأرقام جوه الدايرة ---------- */
-function fitDigits(el,wrap){
-  if(!el||!wrap) return;
-  el.style.fontSize="";
-  var avail=Math.round(wrap.clientWidth*0.80);
-  if(avail<40) return;
-  var w=Math.max(el.scrollWidth,el.getBoundingClientRect().width);
-  if(w>avail){
-    var cur=parseFloat(getComputedStyle(el).fontSize)||0;
-    if(cur>0){
-      var size=Math.floor(cur*(avail/w))-1;
-      if(size>18) el.style.fontSize=size+"px";
-    }
-  }
-}
-function fitAll(){ fitDigits($("tTime"),$("tWrap")); fitDigits($("sTime"),$("sWrap")); }
 
 /* ---------- نغمة التنبيه ---------- */
 var AL={file:"bell.mp3",vol:70}, unlocked=false, alarmEl=$("alarmAudio");
@@ -552,13 +500,13 @@ function tPaint(){
   var pct=T.left/tTotal();
   if(pct>1) pct=1;
   if(pct<0) pct=0;
-  $("tRing").style.strokeDashoffset=String(RING_C*(1-pct));
+  $("tProgress").firstElementChild.style.transform="scaleX("+pct+")";
+  $("tProgress").setAttribute("aria-valuenow",String(Math.round(pct*100)));
   var st=$("btnStart");
   st.textContent=T.running?"وقف مؤقت":"ابدأ";
   st.classList.toggle("paused",!T.running&&T.left<tTotal()&&T.left>0);
   document.body.classList.toggle("running",T.running);
   document.title=T.running?(fmtMin(T.left)+" · "+(T.phase==="work"?"مذاكرة":"راحة")):"مذاكرة · تايمر وستوب واتش";
-  fitDigits($("tTime"),$("tWrap"));
 }
 function tTick(){
   if(!T.running) return;
@@ -618,7 +566,9 @@ function sPaint(){
   $("sStart").textContent=S.running?"وقف":"ابدأ";
   document.body.classList.toggle("running",S.running);
   if(S.running) document.title=fmtSw(sNow())+" · ستوب واتش";
-  fitDigits($("sTime"),$("sWrap"));
+  var pct=(sNow()%60000)/60000;
+  $("sProgress").firstElementChild.style.transform="scaleX("+pct+")";
+  $("sProgress").setAttribute("aria-valuenow",String(Math.floor(pct*100)));
 }
 function sTick(){ if(S.running) sPaint(); }
 function sToggle(){
@@ -698,14 +648,12 @@ document.addEventListener("visibilitychange",function(){
   tTick(); sTick();
   if(T.running||S.running) keepAwake();
 });
-window.addEventListener("focus",function(){ tTick(); sTick(); fitAll(); });
-window.addEventListener("resize",function(){ fitAll(); });
-window.addEventListener("orientationchange",function(){ setTimeout(fitAll,250); });
+window.addEventListener("focus",function(){ tTick(); sTick(); });
 
 /* ---------- تشغيل ---------- */
 paintSessions();
 alLoad();
-tLoad(); tPaint(); sPaint(); fitAll();
+tLoad(); tPaint(); sPaint();
 try{ if(localStorage.getItem("st_tab")==="stop") showTab("stop"); }catch(e){}
 if("serviceWorker" in navigator){
   window.addEventListener("load",function(){
