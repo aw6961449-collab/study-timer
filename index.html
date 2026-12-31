@@ -107,7 +107,7 @@ main{display:flex; flex-direction:column; gap:12px; flex:1}
   filter:drop-shadow(0 3px 10px rgba(180,205,245,.15));
   transition:filter .5s ease;
 }
-.time.small{font-size:clamp(40px,14vw,62px); letter-spacing:-.065em}
+.time.small{font-size:clamp(48px,20vw,86px); letter-spacing:-.065em}
 body.running .time{animation:breathe 4.2s ease-in-out infinite}
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.006)}}
 .progress{position:relative; width:100%; height:4px; overflow:hidden; border-radius:3px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.09); direction:ltr}
@@ -560,8 +560,20 @@ function fmtSw(ms){
       m=Math.floor(t/60000)%60, h=Math.floor(t/3600000);
   return (h?h+":":"")+pad(m)+":"+pad(s)+"."+cs;
 }
+function fitStopwatch(){
+  var el=$("sTime");
+  el.style.fontSize="";
+  var range=document.createRange();
+  range.selectNodeContents(el);
+  var textWidth=range.getBoundingClientRect().width, available=el.clientWidth;
+  if(available>0&&textWidth>available){
+    var size=parseFloat(getComputedStyle(el).fontSize)||0;
+    if(size>0) el.style.fontSize=Math.floor(size*available/textWidth)+"px";
+  }
+}
 function sPaint(){
   $("sTime").textContent=fmtSw(sNow());
+  fitStopwatch();
   $("sStart").textContent=S.running?"وقف":"ابدأ";
   document.body.classList.toggle("running",S.running);
   if(S.running) document.title=fmtSw(sNow())+" · ستوب واتش";
